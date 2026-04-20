@@ -6,7 +6,7 @@ import { withTiming, Easing } from 'react-native-reanimated';
 import type { SharedValue } from 'react-native-reanimated';
 
 import type { TourStep } from '../core/types';
-import { inset } from '../ui/shapes';
+import { inset, scaleRectAroundCenter } from '../ui/shapes';
 import { isRectVisible } from '../utils/autoScroll';
 import { measureInWindowByRef } from '../utils/measure';
 
@@ -162,7 +162,13 @@ export function useTourMeasurement({
     }
 
     const rect = await measureInWindowByRef(ref);
-    const padded = inset(rect, anchor.padding ?? 10);
+    const paddedInset = inset(rect, anchor.padding ?? 10);
+    const holeScale = activeStep.holeScale;
+    const scale =
+      holeScale != null && Number.isFinite(holeScale) && holeScale > 0
+        ? holeScale
+        : 1;
+    const padded = scaleRectAroundCenter(paddedInset, scale);
     setMeasured(activeStep.id, rect);
 
     const shape = anchor.shape ?? activeStep.shape ?? 'rect';

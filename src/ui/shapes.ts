@@ -24,6 +24,28 @@ export function inset(rect: Rect, pad: number): Rect {
 }
 
 /**
+ * Scales a rectangle uniformly about its center.
+ *
+ * @param rect - The rectangle to scale
+ * @param scale - Factor applied to width and height; must be finite and positive
+ */
+export function scaleRectAroundCenter(rect: Rect, scale: number): Rect {
+  if (!Number.isFinite(scale) || scale <= 0) {
+    return rect;
+  }
+  const cx = rect.x + rect.width / 2;
+  const cy = rect.y + rect.height / 2;
+  const w = rect.width * scale;
+  const h = rect.height * scale;
+  return {
+    x: cx - w / 2,
+    y: cy - h / 2,
+    width: w,
+    height: h,
+  };
+}
+
+/**
  * Generates an SVG path string for a circle that fits within the given rectangle.
  *
  * The circle is centered within the rectangle and its radius is determined by half

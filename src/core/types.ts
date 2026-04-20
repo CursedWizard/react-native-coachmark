@@ -36,6 +36,8 @@ export type TourStep = {
   shape?: SpotlightShape;
   placement?: Placement;
   padding?: number;
+  /** Multiplier for the highlight hole size after anchor padding (1 = default). Values greater than 1 enlarge the hole; values between 0 and 1 shrink it. */
+  holeScale?: number;
   radius?: number;
   autoFocus?: 'always' | 'ifNeeded';
   scrollBehavior?: 'smooth' | 'instant';
