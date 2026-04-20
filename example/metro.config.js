@@ -6,7 +6,7 @@ const projectRoot = __dirname;
 const monorepoRoot = path.resolve(projectRoot, '..');
 
 /**
- * Metro configuration for pnpm monorepo
+ * Metro configuration for Yarn workspace monorepo
  * https://facebook.github.io/metro/docs/configuration
  *
  * @type {import('metro-config').MetroConfig}

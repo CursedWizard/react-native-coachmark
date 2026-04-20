@@ -8,7 +8,7 @@ on:
       - 'src/**'
       - '.changeset/**'
       - 'package.json'
-      - 'pnpm-lock.yaml'
+      - 'yarn.lock'
       - '.github/workflows/release.yml'
 
 concurrency: ${{ github.workflow }}-${{ github.ref }}
@@ -25,30 +25,30 @@ jobs:
       - name: Checkout Repo
         uses: actions/checkout@v4
 
-      - name: Setup PNPM
-        uses: pnpm/action-setup@v4
+      - name: Enable Corepack
+        run: corepack enable
 
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
           node-version: 20
-          cache: 'pnpm'
+          cache: 'yarn'
 
       - name: Install Dependencies
-        run: pnpm install --frozen-lockfile
+        run: yarn install --immutable
 
       - name: Run Tests
-        run: pnpm test
+        run: yarn test
 
       - name: Build Package
-        run: pnpm prepare
+        run: yarn prepare
 
       - name: Create Release Pull Request or Publish to npm
         id: changesets
         uses: changesets/action@v1
         with:
-          publish: pnpm run release
-          version: pnpm changeset version
+          publish: yarn run release
+          version: yarn changeset version
           commit: 'chore: version packages'
           title: 'chore: version packages'
         env:

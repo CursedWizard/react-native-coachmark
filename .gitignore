@@ -68,9 +68,15 @@ buck-out/
 android/app/libs
 android/keystores/debug.keystore
 
-# pnpm
-.pnpm-debug.log
-.pnpm-store/
+# Yarn
+.yarn/*
+!.yarn/patches
+!.yarn/plugins
+!.yarn/releases
+!.yarn/sdks
+!.yarn/versions
+.yarn/install-state.gz
+.pnp.*
 
 # Expo
 .expo/
