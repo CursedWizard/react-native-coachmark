@@ -1,5 +1,5 @@
 {
-  "name": "@edwardloopez/react-native-coachmark",
+  "name": "@kihibu/react-native-coachmark",
   "version": "0.5.2",
   "description": "Beautiful, performant Coach Mark library for React Native with smooth animations, customizable tooltips, and TypeScript support. Create engaging product tours and onboarding experiences.",
   "main": "./lib/module/index.js",

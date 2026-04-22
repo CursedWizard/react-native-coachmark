@@ -1,11 +1,12 @@
-import { Text } from 'react-native';
+import { BackHandler, Platform, Text, View } from 'react-native';
 
-import { render, waitFor } from '@testing-library/react-native';
+import { act, render, waitFor } from '@testing-library/react-native';
 
 import {
   CoachmarkProvider,
   useCoachmarkContext,
 } from '../core/CoachmarkContext';
+import { memoryStorage } from '../core/storage';
 
 describe('CoachmarkProvider', () => {
   it('should render children', () => {
@@ -105,6 +106,114 @@ describe('CoachmarkProvider', () => {
 
     await waitFor(() => {
       expect(getByText('Mounted')).toBeTruthy();
+    });
+  });
+
+  describe('Android hardware back', () => {
+    afterEach(() => {
+      jest.restoreAllMocks();
+    });
+
+    it('registers back handler only with an active tour and completes tour on press', async () => {
+      jest.replaceProperty(Platform, 'OS', 'android');
+
+      let backPressHandler: (() => boolean) | null = null;
+      const removeSubscription = jest.fn();
+      jest
+        .spyOn(BackHandler, 'addEventListener')
+        .mockImplementation((_event, handler) => {
+          backPressHandler = handler;
+          return { remove: removeSubscription };
+        });
+
+      const Inner = () => {
+        const { state, start } = useCoachmarkContext();
+        return (
+          <View>
+            <Text testID="active">{state.isActive ? 'yes' : 'no'}</Text>
+            <Text
+              testID="start"
+              onPress={() =>
+                start({
+                  key: 'back-test',
+                  steps: [{ id: 's1', title: 'One' }],
+                }).catch(() => {})
+              }
+            >
+              Start
+            </Text>
+          </View>
+        );
+      };
+
+      const { getByTestId } = render(
+        <CoachmarkProvider storage={memoryStorage()}>
+          <Inner />
+        </CoachmarkProvider>
+      );
+
+      expect(BackHandler.addEventListener).not.toHaveBeenCalled();
+
+      await act(async () => {
+        getByTestId('start').props.onPress();
+      });
+
+      await waitFor(() => {
+        expect(getByTestId('active').children[0]).toBe('yes');
+      });
+
+      expect(BackHandler.addEventListener).toHaveBeenCalledTimes(1);
+
+      await act(async () => {
+        expect(backPressHandler?.()).toBe(true);
+      });
+
+      await waitFor(() => {
+        expect(getByTestId('active').children[0]).toBe('no');
+      });
+
+      expect(removeSubscription).toHaveBeenCalled();
+    });
+
+    it('does not register hardware back listener on iOS', async () => {
+      jest.replaceProperty(Platform, 'OS', 'ios');
+      jest.spyOn(BackHandler, 'addEventListener');
+
+      const Inner = () => {
+        const { state, start } = useCoachmarkContext();
+        return (
+          <View>
+            <Text testID="active">{state.isActive ? 'yes' : 'no'}</Text>
+            <Text
+              testID="start"
+              onPress={() =>
+                start({
+                  key: 'ios-back',
+                  steps: [{ id: 's1', title: 'One' }],
+                }).catch(() => {})
+              }
+            >
+              Start
+            </Text>
+          </View>
+        );
+      };
+
+      const { getByTestId } = render(
+        <CoachmarkProvider storage={memoryStorage()}>
+          <Inner />
+        </CoachmarkProvider>
+      );
+
+      await act(async () => {
+        getByTestId('start').props.onPress();
+      });
+
+      await waitFor(() => {
+        expect(getByTestId('active').children[0]).toBe('yes');
+      });
+
+      expect(BackHandler.addEventListener).not.toHaveBeenCalled();
     });
   });
 });

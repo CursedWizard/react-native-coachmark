@@ -1,4 +1,12 @@
-import React, { createContext, useContext, useMemo, useEffect } from 'react';
+import React, {
+  createContext,
+  useContext,
+  useEffect,
+  useMemo,
+  useRef,
+} from 'react';
+
+import { BackHandler, Platform } from 'react-native';
 
 import { memoryStorage } from './storage';
 import { useCoachmarkStore } from './store';
@@ -20,6 +28,19 @@ export const CoachmarkProvider: React.FC<{
 }> = ({ children, theme, storage, plugins = [] }) => {
   const memStorage: StorageAdapter = storage ?? memoryStorage();
   const store = useCoachmarkStore(memStorage);
+  const stopRef = useRef(store.stop);
+  stopRef.current = store.stop;
+
+  useEffect(() => {
+    if (!store.state.isActive || Platform.OS !== 'android') {
+      return undefined;
+    }
+    const sub = BackHandler.addEventListener('hardwareBackPress', () => {
+      stopRef.current('completed').catch(() => {});
+      return true;
+    });
+    return () => sub.remove();
+  }, [store.state.isActive]);
 
   const mergedTheme = useMemo(
     () => ({
