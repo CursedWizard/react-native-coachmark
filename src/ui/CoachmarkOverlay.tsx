@@ -2,9 +2,9 @@ import React, { useEffect, useState, useMemo, useCallback, memo } from 'react';
 
 import {
   Dimensions,
-  Modal,
   Pressable,
   StyleSheet,
+  View,
   type LayoutChangeEvent,
   Platform,
 } from 'react-native';
@@ -141,18 +141,17 @@ export const CoachmarkOverlay: React.FC = () => {
     handleSkip,
   ]);
 
-  if (!state.isActive || !activeStep || !tooltipRenderProps) return null;
+  const canShow = state.isActive && !!activeStep && !!tooltipRenderProps;
+
+  if (!canShow) {
+    return null;
+  }
 
   const customRenderer =
-    activeStep.renderTooltip || state.activeTour?.renderTooltip;
+    activeStep?.renderTooltip || state.activeTour?.renderTooltip;
 
   return (
-    <Modal
-      transparent
-      visible
-      animationType="none"
-      statusBarTranslucent={Platform.OS === 'android'}
-    >
+    <View style={styles.overlayRoot}>
       <Animated.View style={[StyleSheet.absoluteFill, aStyle]}>
         <AnimatedMask
           width={W}
@@ -207,11 +206,15 @@ export const CoachmarkOverlay: React.FC = () => {
           </CoachmarkErrorBoundary>
         </Animated.View>
       </Animated.View>
-    </Modal>
+    </View>
   );
 };
 
 const styles = StyleSheet.create({
+  overlayRoot: {
+    ...StyleSheet.absoluteFillObject,
+    zIndex: 100000,
+  },
   tooltipContainer: {
     position: 'absolute',
   },
