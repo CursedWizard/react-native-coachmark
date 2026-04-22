@@ -1,6 +1,6 @@
 import { Image, Pressable, StyleSheet, Text, View } from 'react-native';
 
-import type { TooltipRenderProps } from '@edwardloopez/react-native-coachmark';
+import type { TooltipRenderProps } from '@kihibu/react-native-coachmark';
 
 export const ImageTooltip = ({
   title,

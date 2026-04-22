@@ -1,6 +1,16 @@
-# @edwardloopez/react-native-coachmark
+# @kihibu/react-native-coachmark
+
+## 0.6.0
+
+### Minor Changes
+
+- Android hardware back completes the active tour while it is shown (the system back event is consumed so the underlying screen does not pop).
+- Package is published under `@kihibu/react-native-coachmark`; replace `@edwardloopez/react-native-coachmark` in your dependencies when upgrading.
+- `createTour` accepts optional `renderTooltip` for a tour-wide custom tooltip renderer.
 
 ## 0.5.2
+
+_Releases below were published as `@edwardloopez/react-native-coachmark`._
 
 ### Patch Changes
 

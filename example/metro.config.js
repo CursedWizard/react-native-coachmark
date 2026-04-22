@@ -22,7 +22,7 @@ config.resolver.nodeModulesPaths = [
 
 // Resolve the library directly from source for live development
 config.resolver.resolveRequest = (context, moduleName, platform) => {
-  if (moduleName === '@edwardloopez/react-native-coachmark') {
+  if (moduleName === '@kihibu/react-native-coachmark') {
     return {
       filePath: path.resolve(monorepoRoot, 'src/index.tsx'),
       type: 'sourceFile',

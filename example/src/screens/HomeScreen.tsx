@@ -13,7 +13,7 @@ import {
   CoachmarkAnchor,
   useCoachmark,
   createTour,
-} from '@edwardloopez/react-native-coachmark';
+} from '@kihibu/react-native-coachmark';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { StatusBar } from 'expo-status-bar';
 import { SafeAreaView } from 'react-native-safe-area-context';

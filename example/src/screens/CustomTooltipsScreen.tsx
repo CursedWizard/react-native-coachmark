@@ -5,7 +5,7 @@ import { View, Text, Pressable, StyleSheet, ScrollView } from 'react-native';
 import {
   CoachmarkAnchor,
   useCoachmark,
-} from '@edwardloopez/react-native-coachmark';
+} from '@kihibu/react-native-coachmark';
 
 import { AnimatedTooltip } from './components/AnimatedTooltip';
 import { CardTooltip } from './components/CardTooltip';

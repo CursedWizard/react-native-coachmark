@@ -6,10 +6,7 @@ We want this community to be friendly and respectful to each other. Please follo
 
 ## Development workflow
 
-This project is a monorepo using [Yarn workspaces](https://yarnpkg.com/features/workspaces). It contains the following packages:
-
-- The library package in the root directory.
-- An example app in the `example/` directory.
+This repository contains the library at the repository root and an example app in the `example/` directory. The example depends on the library via `file:..` in `example/package.json` (not Yarn workspaces), so Changesets and npm see a single publishable package at the root.
 
 To get started with the project, make sure you have the correct version of [Node.js](https://nodejs.org/) installed. See the [`.nvmrc`](./.nvmrc) file for the version used in this project.
 
@@ -19,10 +16,11 @@ This repository pins Yarn via the [`packageManager`](https://nodejs.org/api/pack
 corepack enable
 ```
 
-From the repository root, install dependencies for the workspace:
+Install root (library) dependencies, then example app dependencies:
 
 ```sh
 yarn install
+yarn --cwd example install
 ```
 
 The [example app](/example/) demonstrates usage of the library. You need to run it to test any changes you make.

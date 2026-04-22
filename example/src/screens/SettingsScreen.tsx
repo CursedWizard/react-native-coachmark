@@ -13,7 +13,7 @@ import {
   CoachmarkAnchor,
   createTour,
   useCoachmark,
-} from '@edwardloopez/react-native-coachmark';
+} from '@kihibu/react-native-coachmark';
 
 export function SettingsScreen() {
   const { start } = useCoachmark();
