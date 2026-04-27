@@ -2,10 +2,7 @@ import { useRef } from 'react';
 
 import { View, Text, Pressable, StyleSheet, ScrollView } from 'react-native';
 
-import {
-  CoachmarkAnchor,
-  useCoachmark,
-} from '@kihibu/react-native-coachmark';
+import { CoachmarkAnchor, useCoachmark } from '@kihibu/react-native-coachmark';
 
 import { AnimatedTooltip } from './components/AnimatedTooltip';
 import { CardTooltip } from './components/CardTooltip';

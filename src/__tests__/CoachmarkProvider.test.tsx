@@ -117,7 +117,7 @@ describe('CoachmarkProvider', () => {
     it('registers back handler only with an active tour and completes tour on press', async () => {
       jest.replaceProperty(Platform, 'OS', 'android');
 
-      let backPressHandler: (() => boolean) | null = null;
+      let backPressHandler: (() => boolean | undefined) | null = null;
       const removeSubscription = jest.fn();
       jest
         .spyOn(BackHandler, 'addEventListener')

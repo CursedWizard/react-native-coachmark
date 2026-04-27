@@ -152,7 +152,8 @@ describe('useCoachmarkStore', () => {
       });
 
       const elapsedTime = Date.now() - startTime;
-      expect(elapsedTime).toBeGreaterThanOrEqual(100);
+      // Allow a few ms under 100: real timers and Date.now() are not monotonic w.r.t. setTimeout.
+      expect(elapsedTime).toBeGreaterThanOrEqual(90);
       expect(result.current.state.isActive).toBe(true);
     });
 

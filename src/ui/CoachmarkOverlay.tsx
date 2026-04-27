@@ -154,8 +154,8 @@ export const CoachmarkOverlay: React.FC = () => {
     <View style={styles.overlayRoot}>
       <Animated.View style={[StyleSheet.absoluteFill, aStyle]}>
         <AnimatedMask
-          width={W}
-          height={H}
+          width={W + 100}
+          height={H + 100}
           holes={[
             {
               x: holeX,

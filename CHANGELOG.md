@@ -1,5 +1,11 @@
 # @kihibu/react-native-coachmark
 
+## 0.6.1
+
+### Patch Changes
+
+- Expand the overlay mask dimensions slightly past the window to reduce edge clipping. Tighten Android back-handler test typing and make the tour delay test resilient to timer jitter.
+
 ## 0.6.0
 
 ### Minor Changes
