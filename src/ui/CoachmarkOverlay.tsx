@@ -170,7 +170,7 @@ export const CoachmarkOverlay: React.FC = () => {
           backdropOpacity={theme.backdropOpacity}
         />
 
-        <Pressable style={StyleSheet.absoluteFill} onPress={next} />
+        <Pressable style={StyleSheet.absoluteFill} onPress={() => {}} />
 
         <Animated.View
           style={[
